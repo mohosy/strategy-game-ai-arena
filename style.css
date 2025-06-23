@@ -1,0 +1,124 @@
+:root {
+  --bg: #0a0f15;
+  --panel: #121b27;
+  --line: #2f435b;
+  --text: #eaf2ff;
+  --muted: #a8bdd6;
+  --accent: #84f0c1;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Clash Grotesk", "Segoe UI", sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at 14% 0%, #24364f, #080d13 42%), linear-gradient(180deg, #0b1320, #070c11);
+}
+
+.layout {
+  min-height: 100vh;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 1rem;
+  display: grid;
+  grid-template-columns: 330px 1fr;
+  gap: 1rem;
+}
+
+.panel,
+.stage {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+.panel {
+  padding: 1rem;
+  display: grid;
+  align-content: start;
+  gap: 0.72rem;
+}
+
+h1 { margin: 0; font-size: clamp(1.2rem, 2.8vw, 1.85rem); }
+p { margin: 0; color: var(--muted); }
+
+label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.92rem;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.check input { width: auto; }
+
+input,
+select,
+button {
+  width: 100%;
+  font: inherit;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #0c1522;
+  color: var(--text);
+  padding: 0.55rem;
+}
+
+button { cursor: pointer; }
+button:hover { border-color: var(--accent); }
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.54rem;
+}
+
+.value {
+  justify-self: end;
+  color: var(--accent);
+  font-size: 0.82rem;
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #0a1320;
+  padding: 0.74rem;
+  line-height: 1.42;
+  font-size: 0.88rem;
+}
+
+.stage {
+  padding: 0.75rem;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 0.65rem;
+}
+
+canvas {
+  width: 100%;
+  height: min(70vh, 780px);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #08121b;
+  display: block;
+}
+
+#analysis {
+  margin: 0;
+  padding-left: 1.2rem;
+  max-height: 180px;
+  overflow: auto;
+  font-size: 0.88rem;
+  color: #d2e2f8;
+}
+
+@media (max-width: 980px) {
+  .layout { grid-template-columns: 1fr; }
+  .actions { grid-template-columns: 1fr; }
+}

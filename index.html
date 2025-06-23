@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Strategy Game AI Arena</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="layout">
+    <section class="panel">
+      <h1>Strategy Game AI Arena</h1>
+      <p>Play a tactical line-control game against a minimax agent with alpha-beta pruning.</p>
+
+      <label>
+        AI Depth
+        <input id="depth" type="range" min="1" max="6" value="4" />
+        <span id="depthValue" class="value"></span>
+      </label>
+
+      <label>
+        Human Side
+        <select id="side">
+          <option value="X">X (first)</option>
+          <option value="O">O (second)</option>
+        </select>
+      </label>
+
+      <label class="check">
+        <input id="showEval" type="checkbox" checked />
+        Show move evaluations
+      </label>
+
+      <div class="actions">
+        <button id="newGame">New Game</button>
+        <button id="undo">Undo Move</button>
+      </div>
+
+      <article id="status" class="card"></article>
+      <article class="card">
+        <h2>Rules</h2>
+        <p>Board is 5x5. Get 4 in a row to win. If full board, score by 2-in-a-row and 3-in-a-row patterns.</p>
+      </article>
+    </section>
+
+    <section class="stage">
+      <canvas id="board"></canvas>
+      <ol id="analysis"></ol>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
